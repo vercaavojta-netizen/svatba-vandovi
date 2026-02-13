@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veronika & Vojtěch | Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #e8b4d3;
+    --lavender: #c8b6e2;
+    --dark: #2d2d2d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #fdf8fb, #f3f0fa);
+    color: var(--dark);
+    text-align: center;
+}
+
+.lang-switch {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    color: white;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.countdown {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.countdown div {
+    background: rgba(255,255,255,0.2);
+    padding: 20px 25px;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+}
+
+.countdown span {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.section {
+    padding: 80px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.map iframe {
+    width: 100%;
+    height: 350px;
+    border: none;
+    border-radius: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    color: white;
+    text-decoration: none;
+    border-radius: 40px;
+    font-weight: 500;
+    margin-top: 20px;
+}
+
+footer {
+    padding: 40px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+@media(max-width:600px){
+    .hero h1 { font-size: 32px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="lang-switch" onclick="toggleLanguage()">
+    CZ / EN
+</div>
+
+<section class="hero">
+    <h1>Veronika Vyskočilová<br>&<br>Vojtěch Vanda</h1>
+    <p id="dateText">Čtvrtek 24. 9. 2026 ve 12:00<br>Hotel Buchlov</p>
+
+    <div class="countdown">
+        <div><span id="days"></span><small id="dLabel">Dní</small></div>
+        <div><span id="hours"></span><small id="hLabel">Hodin</small></div>
+        <div><span id="minutes"></span><small id="mLabel">Minut</small></div>
+        <div><span id="seconds"></span><small id="sLabel">Sekund</small></div>
+    </div>
+</section>
+
+<section class="section">
+    <h2 id="infoTitle">Informace</h2>
+
+    <div class="card">
+        <p id="infoText">
+            Obřad se uskuteční ve 12:00 v Hotelu Buchlov.
+            Po obřadu bude následovat slavnostní oběd a večerní oslava.
+            <br><br>
+            Prosíme o vyplnění krátkého dotazníku ohledně účasti, jídla a ubytování.
+        </p>
+
+        <a href="https://forms.gle/TVUJODKAZ"
+           target="_blank"
+           class="btn"
+           id="formButton">
+           Vyplnit dotazník
+        </a>
+    </div>
+</section>
+
+<section class="section map">
+    <h2 id="placeTitle">Místo konání</h2>
+    <div class="card">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18..."
+            allowfullscreen=""
+            loading="lazy">
+        </iframe>
+    </div>
+</section>
+
+<footer>
+    <span id="footerText">Těšíme se na vás ♥</span>
+</footer>
+
+<script>
+// COUNTDOWN
+const weddingDate = new Date("2026-09-24T12:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const distance = weddingDate - now;
+
+    document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+    document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+}, 1000);
+
+// LANGUAGE SWITCH
+let isCzech = true;
+
+function toggleLanguage() {
+    isCzech = !isCzech;
+
+    if(isCzech) {
+        document.documentElement.lang = "cs";
+        document.getElementById("dateText").innerHTML =
+            "Čtvrtek 24. 9. 2026 ve 12:00<br>Hotel Buchlov";
+        document.getElementById("infoTitle").innerText = "Informace";
+        document.getElementById("infoText").innerHTML =
+            "Obřad se uskuteční ve 12:00 v Hotelu Buchlov. Po obřadu bude následovat slavnostní oběd a večerní oslava.<br><br>Prosíme o vyplnění krátkého dotazníku ohledně účasti, jídla a ubytování.";
+        document.getElementById("formButton").innerText = "Vyplnit dotazník";
+        document.getElementById("placeTitle").innerText = "Místo konání";
+        document.getElementById("footerText").innerText = "Těšíme se na vás ♥";
+        document.getElementById("dLabel").innerText = "Dní";
+        document.getElementById("hLabel").innerText = "Hodin";
+        document.getElementById("mLabel").innerText = "Minut";
+        document.getElementById("sLabel").innerText = "Sekund";
+    } else {
+        document.documentElement.lang = "en";
+        document.getElementById("dateText").innerHTML =
+            "Thursday, September 24, 2026 at 12:00<br>Hotel Buchlov";
+        document.getElementById("infoTitle").innerText = "Information";
+        document.getElementById("infoText").innerHTML =
+            "The ceremony will take place at 12:00 at Hotel Buchlov. A wedding lunch and evening celebration will follow.<br><br>Please fill out a short form regarding attendance, meal preference and accommodation.";
+        document.getElementById("formButton").innerText = "Fill in the form";
+        document.getElementById("placeTitle").innerText = "Location";
+        document.getElementById("footerText").innerText = "We are looking forward to seeing you ♥";
+        document.getElementById("dLabel").innerText = "Days";
+        document.getElementById("hLabel").innerText = "Hours";
+        document.getElementById("mLabel").innerText = "Minutes";
+        document.getElementById("sLabel").innerText = "Seconds";
+    }
+}
+</script>
+
+</body>
+</html>
